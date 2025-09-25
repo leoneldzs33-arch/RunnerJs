@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>HollowKnigth RUN</title>
+
+  <!-- Fuente medieval -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styless.css"/>
+</head>
+<body>
+<header class="topbar">
+  <nav class="nav">
+    <div class="brand"><div class="logo"></div><strong>RunnerJS</strong></div>
+    <div>
+      <a class="active" href="./index.html">Inicio</a>
+      <a href="./practicas/">Prácticas</a>
+      <a href="./proyecto/game.html">Proyecto</a>
+    </div>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h1>HollowKnigth RUN • Edad Oscura</h1>
+    <p class="sub">Landing con acceso a tus prácticas y al juego integrador.</p>
+  </section>
+
+  <!-- aplica tema medieval al grid -->
+  <section class="grid practicas" id="cards">
+    <a class="card" href="./proyecto/game.html" data-icon="🏰">
+      <span class="badge">Juego integrador</span>
+      <h3>RunnerJS • Jugar ahora</h3>
+      <p>Corre, salta y evita lanzas. Progresión y leaderboard.</p>
+      <span class="cta">▶ Abrir</span>
+    </a>
+    <!-- aquí se inyectan las prácticas -->
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <span>© Proyecto RunnerJS</span>
+    <span>HTML/CSS/JS • Node.js</span>
+  </div>
+</footer>
+
+<script>
+/* Puedes añadir un icono por práctica en list.json; si no, cae a 📜 */
+async function loadPractices() {
+  try {
+    const r = await fetch('./practicas/list.json', { cache: 'no-store' });
+    const practicas = await r.json();
+    const cont = document.getElementById('cards');
+    for (const p of practicas) {
+      const a = document.createElement('a');
+      a.className = 'card';
+      a.href = p.path;
+      a.setAttribute('data-icon', p.icon || '📜');
+      a.innerHTML = `
+        <h3>${p.name}</h3>
+        <p>${p.desc || 'Repositorio de la práctica'}</p>
+        <span class="cta">↗ Abrir</span>
+      `;
+      cont.appendChild(a);
+    }
+  } catch(e) {
+    console.warn('No se pudo cargar practicas/list.json', e);
+  }
+}
+loadPractices();
+</script>
+</body>
+</html>

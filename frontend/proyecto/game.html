@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RunnerJS • Edad Oscura</title>
+  <link rel="stylesheet" href="./game.css" />
+</head>
+<body>
+  <header class="topbar">
+    <nav>
+      <a href="../index.html">⟵ Inicio</a>
+      <strong>RunnerJS • Edad Oscura</strong>
+      <a href="#" id="btnScores">🏆 Leaderboard</a>
+    </nav>
+  </header>
+
+  <section class="stage-wrap">
+    <canvas id="game" width="900" height="300"></canvas>
+    <div class="hud" id="hud">
+      <span id="lblLevel">Lv 1</span>
+      <span id="lblScore">Score 0</span>
+      <span id="lblBest">Best 0</span>
+    </div>
+    <div class="overlay hidden" id="overlay">
+      <div class="panel">
+        <h2 id="ovTitle">Pulsa ESPACIO para empezar</h2>
+        <div id="ovBody" class="ov-body"></div>
+        <div class="save hidden" id="saveBox">
+          <input id="playerName" maxlength="24" placeholder="Tu nombre"/>
+          <button id="btnSave">Guardar score</button>
+        </div>
+        <button id="btnRestart" class="hidden">Reiniciar</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="scores hidden" id="scores">
+    <h3>🏆 Mejores puntuaciones</h3>
+    <ol id="scoreList"></ol>
+    <button id="btnCloseScores">Cerrar</button>
+  </section>
+
+  <script type="module" src="./api.js"></script>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>

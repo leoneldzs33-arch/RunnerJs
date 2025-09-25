@@ -1,0 +1,10 @@
+[
+  { "name": "Práctica 01", "path": "./practicas/P1_1P/pagina1.html" },
+  { "name": "Práctica 02", "path": "./practicas/P2_1P/Act2.html" },
+  { "name": "Práctica 03", "path": "./practicas/P3_1P/P3.html" },
+  { "name": "Práctica 04", "path": "./practicas/P4_1P/Tarjeta_Presentacion.html" },
+  { "name": "Práctica 05", "path": "./practicas/P5_1P/PPT.html" },
+  { "name": "Práctica 06", "path": "./practicas/P6_1P/Landig_Page.html" },
+  { "name": "Práctica 07", "path": "./practicas/P7_1P/memorama.html" },
+  { "name": "Práctica 08", "path": "./practicas/P8.2_1P/Index.html" }
+]

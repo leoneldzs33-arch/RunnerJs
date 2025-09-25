@@ -1,0 +1,70 @@
+img {
+    width: 300px;
+    height: auto;
+}
+/* Estilos generales para el fondo y el texto del cuerpo */
+body {
+    background-color: #111; /* Negro oscuro */
+    color: #f0f0f0; /* Gris claro para el texto */
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+/* Estilo para el encabezado principal del museo */
+header {
+    background-color: #333; /* Un gris más oscuro */
+    color: #FF0000; /* Rojo intenso para el título */
+    padding: 20px;
+    text-align: center;
+    border-bottom: 2px solid #FF0000;
+}
+
+/* Estilo para el título principal */
+h1 {
+    font-size: 3em;
+    text-transform: uppercase;
+}
+
+/* Estilo para la "vitrina" de la imagen principal */
+.vitrina-principal {
+    margin-top: 30px;
+    padding: 20px;
+    background-color: #222;
+    border: 1px solid #FF0000;
+    text-align: center;
+}
+
+/* Estilo para las imágenes dentro de la vitrina */
+.vitrina-principal img {
+    max-width: 100%;
+    height: auto;
+    border: 3px solid #FF0000;
+}
+
+/* Estilo para el texto de las secciones */
+p {
+    line-height: 1.6;
+    max-width: 800px;
+    margin: 15px auto;
+}
+
+/* Estilo para los títulos de las secciones */
+section h2 {
+    color: #FF0000;
+    border-bottom: 1px solid #555;
+    padding-bottom: 5px;
+}
+
+/* Estilo para los elementos de la lista */
+ul {
+    list-style: none; /* Elimina las viñetas */
+    padding: 0;
+}
+
+li {
+    background-color: #333;
+    margin: 5px 0;
+    padding: 10px;
+    border-left: 3px solid #FF0000;
+}

@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thunder Bass Pro - El Bajo Eléctrico Definitivo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow-x: hidden;
+        }
+
+        /* HEADER - Navegación y Héroe */
+        header {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23222" width="1200" height="600"/><g fill="%23444"><circle cx="300" cy="150" r="80"/><circle cx="900" cy="450" r="60"/><rect x="500" y="200" width="200" height="200" rx="20"/></g></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 5px rgba(255, 107, 107, 0.5)); }
+            to { filter: drop-shadow(0 0 20px rgba(255, 107, 107, 0.8)); }
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #ffd93d;
+            transform: translateY(-2px);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #ffd93d;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hero-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .hero-text {
+            flex: 1;
+            max-width: 600px;
+            animation: fadeInLeft 1s ease-out;
+        }
+
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: slideIn 1s ease-out 0.2s both;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-text p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: slideIn 1s ease-out 0.4s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: slideIn 1s ease-out 0.6s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.4);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: fadeInRight 1s ease-out 0.8s both;
+        }
+
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .bass-illustration {
+            width: 400px;
+            height: 600px;
+            background: linear-gradient(45deg, #2c2c2c, #4a4a4a);
+            border-radius: 20px 20px 60px 20px;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1deg); }
+        }
+
+        .bass-illustration::before {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 60%;
+            background: #1a1a1a;
+            border-radius: 10px;
+        }
+
+        .bass-illustration::after {
+            content: '♪ ♫ ♪';
+            position: absolute;
+            top: -50px;
+            right: -30px;
+            font-size: 2rem;
+            color: #ffd93d;
+            animation: musicNotes 2s ease-in-out infinite;
+        }
+
+        @keyframes musicNotes {
+            0%, 100% { opacity: 0.5; transform: translateY(0); }
+            50% { opacity: 1; transform: translateY(-10px); }
+        }
+
+        /* SECCIÓN PRINCIPAL - Información del producto */
+        .main-section {
+            padding: 80px 5%;
+            background: white;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 3rem;
+            color: #333;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d);
+            border-radius: 2px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-bottom: 5rem;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 2rem;
+            border-radius: 15px;
+            color: white;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(transparent, rgba(255,255,255,0.1), transparent);
+            animation: rotate 4s linear infinite;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* ARTICLE - Testimonios */
+        .testimonials {
+            padding: 80px 5%;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-5px);
+        }
+
+        .stars {
+            color: #ffd93d;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            text-align: right;
+        }
+
+        /* FOOTER - Formulario de contacto */
+        footer {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            padding: 80px 5% 2rem;
+            color: white;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-form {
+            background: rgba(255,255,255,0.1);
+            padding: 3rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            margin-bottom: 3rem;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #ecf0f1;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 10px;
+            background: rgba(255,255,255,0.05);
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #3498db;
+            background: rgba(255,255,255,0.1);
+            box-shadow: 0 0 20px rgba(52, 152, 219, 0.3);
+        }
+
+        .form-control::placeholder {
+            color: rgba(255,255,255,0.5);
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(45deg, #2980b9, #1abc9c);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* MODAL DE CONFIRMACIÓN */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            transform: scale(0.7);
+            transition: transform 0.3s ease;
+        }
+
+        .modal.show .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-content h2 {
+            color: #27ae60;
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+
+        .modal-content p {
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        .close-modal {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            background: linear-gradient(45deg, #2980b9, #1abc9c);
+            transform: translateY(-2px);
+        }
+
+        /* CONFETI */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            z-index: 3000;
+            pointer-events: none;
+        }
+
+        .confetti.rect {
+            background: #ff6b6b;
+        }
+
+        .confetti.circle {
+            background: #4ecdc4;
+            border-radius: 50%;
+        }
+
+        .confetti.triangle {
+            width: 0;
+            height: 0;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-bottom: 10px solid #ffd93d;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 768px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+                padding: 2rem 5%;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-text p {
+                font-size: 1.1rem;
+            }
+
+            .bass-illustration {
+                width: 300px;
+                height: 450px;
+                margin-top: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form {
+                padding: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .bass-illustration {
+                width: 220px;
+                height: 300px;
+            }
+
+            .contact-form {
+                padding: 1.5rem;
+            }
+        }
+
+        /* ANIMACIONES DE ENTRADA */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* COPYRIGHT */
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER: Navegación y sección héroe -->
+    <header>
+        <nav>
+            <div class="logo">Thunder Bass</div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#producto">Producto</a></li>
+                <li><a href="#testimonios">Reviews</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+        
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Thunder Bass Pro</h1>
+                <p>El bajo eléctrico que revolucionará tu música. Sonido potente, diseño elegante y la calidad profesional que buscas para llevar tu música al siguiente nivel.</p>
+                <a href="#producto" class="cta-button">Descubre Más</a>
+            </div>
+            <div class="hero-image">
+                <div class="bass-illustration"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECCIÓN DE GALERÍA DE PRODUCTOS -->
+    <section class="product-gallery fade-in">
+        <div class="container">
+            <h2 class="section-title fade-in">Galería del Producto</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item fade-in">
+                    <img src="bajo.jpg" alt="Thunder Bass Pro - Vista Frontal">
+                    <div class="gallery-overlay">
+                        <h3>Vista Frontal</h3>
+                        <p>Diseño elegante con acabado premium</p>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="bajo.jpg" alt="Thunder Bass Pro - Detalles">
+                    <div class="gallery-overlay">
+                        <h3>Detalles Premium</h3>
+                        <p>Controles profesionales y hardware de calidad</p>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="bajo.jpg" alt="Thunder Bass Pro - Mástil">
+                    <div class="gallery-overlay">
+                        <h3>Mástil de Arce</h3>
+                        <p>Suavidad y precisión en cada nota</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: Información principal del producto -->
+    <section id="producto" class="main-section">
+        <div class="container">
+            <h2 class="section-title fade-in">Características Principales</h2>
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <span class="feature-icon">🎸</span>
+                    <h3>Sonido Profesional</h3>
+                    <p>Pastillas de alta calidad que entregan un sonido profundo y definido, perfecto para cualquier género musical desde jazz hasta metal.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <span class="feature-icon">⚡</span>
+                    <h3>Electrónica Avanzada</h3>
+                    <p>Circuito activo de 3 bandas con ecualizador integrado. Control total sobre graves, medios y agudos desde tu instrumento.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <span class="feature-icon">🔧</span>
+                    <h3>Construcción Premium</h3>
+                    <p>Cuerpo de caoba maciza y mástil de arce canadiense. Acabado natural que resalta la belleza de la madera y garantiza durabilidad.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ARTICLE: Sección de testimonios -->
+    <article id="testimonios" class="testimonials">
+        <div class="container">
+            <h2 class="section-title fade-in">Lo Que Dicen Los Músicos</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card fade-in">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"El Thunder Bass Pro ha transformado completamente mi sonido. La claridad y la potencia son increíbles, especialmente en presentaciones en vivo."</p>
+                    <p class="testimonial-author">- Carlos Mendoza, Bajista Profesional</p>
+                </div>
+                <div class="testimonial-card fade-in">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Después de 20 años tocando, puedo decir que este es el mejor bajo que he tenido. La versatilidad tonal es impresionante."</p>
+                    <p class="testimonial-author">- Ana García, Músico de Sesión</p>
+                </div>
+                <div class="testimonial-card fade-in">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Excelente relación calidad-precio. El sonido compite con bajos que cuestan el doble. Altamente recomendado."</p>
+                    <p class="testimonial-author">- Miguel Torres, Instructor de Música</p>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <!-- FOOTER: Formulario de contacto -->
+    <footer id="contacto">
+        <div class="footer-content">
+            <h2 class="section-title fade-in">¡Contacta Con Nosotros!</h2>
+            <form class="contact-form fade-in" id="contactForm" novalidate>
+                <div class="form-group">
+                    <label for="nombre">Nombre Completo</label>
+                    <input type="text" id="nombre" name="nombre" class="form-control" placeholder="Tu nombre completo" required>
+                    <div class="error-message" id="nombreError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Correo Electrónico</label>
+                    <input type="email" id="email" name="email" class="form-control" placeholder="tu@email.com" required>
+                    <div class="error-message" id="emailError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="mensaje">Mensaje</label>
+                    <textarea id="mensaje" name="mensaje" class="form-control" rows="5" placeholder="Cuéntanos qué te interesa saber sobre el Thunder Bass Pro..." required></textarea>
+                    <div class="error-message" id="mensajeError"></div>
+                </div>
+                
+                <button type="submit" class="submit-btn">Suscríbete y Recibe Info</button>
+            </form>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Thunder Bass. Todos los derechos reservados. | Diseñado para músicos apasionados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL DE CONFIRMACIÓN -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <h2>¡Suscripción Exitosa! 🎉</h2>
+            <p>Gracias por tu interés en Thunder Bass Pro. Te contactaremos pronto con información exclusiva y ofertas especiales.</p>
+            <button class="close-modal" onclick="closeModal()">Cerrar</button>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales
+        let formData = {};
+
+        // Función para validar email
+        function validateEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        // Función para mostrar errores
+        function showError(fieldId, message) {
+            const errorElement = document.getElementById(fieldId + 'Error');
+            const fieldElement = document.getElementById(fieldId);
+            
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+            fieldElement.style.borderColor = '#e74c3c';
+        }
+
+        // Función para limpiar errores
+        function clearError(fieldId) {
+            const errorElement = document.getElementById(fieldId + 'Error');
+            const fieldElement = document.getElementById(fieldId);
+            
+            errorElement.style.display = 'none';
+            fieldElement.style.borderColor = 'rgba(255,255,255,0.2)';
+        }
+
+        // Validación en tiempo real
+        document.getElementById('nombre').addEventListener('input', function(e) {
+            const nombre = e.target.value.trim();
+            if (nombre.length === 0) {
+                showError('nombre', 'El nombre es obligatorio');
+            } else if (nombre.length < 2) {
+                showError('nombre', 'El nombre debe tener al menos 2 caracteres');
+            } else {
+                clearError('nombre');
+                formData.nombre = nombre;
+            }
+        });
+
+        document.getElementById('email').addEventListener('input', function(e) {
+            const email = e.target.value.trim();
+            if (email.length === 0) {
+                showError('email', 'El email es obligatorio');
+            } else if (!validateEmail(email)) {
+                showError('email', 'Por favor, introduce un email válido');
+            } else {
+                clearError('email');
+                formData.email = email;
+            }
+        });
+
+        document.getElementById('mensaje').addEventListener('input', function(e) {
+            const mensaje = e.target.value.trim();
+            if (mensaje.length === 0) {
+                showError('mensaje', 'El mensaje es obligatorio');
+            } else if (mensaje.length < 10) {
+                showError('mensaje', 'El mensaje debe tener al menos 10 caracteres');
+            } else {
+                clearError('mensaje');
+                formData.mensaje = mensaje;
+            }
+        });
+
+        // Función para crear confeti
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#4ecdc4', '#ffd93d', '#a8e6cf', '#ff8b94'];
+            const shapes = ['rect', 'circle', 'triangle'];
+            
+            for (let i = 0; i < 15; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = `confetti ${shapes[Math.floor(Math.random() * shapes.length)]}`;
+                
+                // Posición aleatoria en la parte superior
+                confetti.style.left = Math.random() * window.innerWidth + 'px';
+                confetti.style.top = '-10px';
+                
+                // Color aleatorio para formas rectangulares y circulares
+                if (!confetti.classList.contains('triangle')) {
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                }
+                
+                document.body.appendChild(confetti);
+                
+                // Animación de caída
+                const duration = Math.random() * 2000 + 2000; // 2-4 segundos
+                const rotation = Math.random() * 360;
+                const swing = Math.random() * 200 - 100; // -100 a 100px de desviación
+                
+                confetti.animate([
+                    {
+                        transform: `translateY(0px) translateX(0px) rotate(0deg)`,
+                        opacity: 1
+                    },
+                    {
+                        transform: `translateY(${window.innerHeight + 20}px) translateX(${swing}px) rotate(${rotation}deg)`,
+                        opacity: 0
+                    }
+                ], {
+                    duration: duration,
+                    easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                }).onfinish = () => {
+                    confetti.remove();
+                };
+            }
+        }
+
+        // Función para mostrar modal
+        function showModal() {
+            const modal = document.getElementById('modal');
+            modal.classList.add('show');
+            createConfetti();
+            
+            // Crear más confeti después de 1 segundo
+            setTimeout(() => {
+                createConfetti();
+            }, 1000);
+        }
+
+        // Función para cerrar modal
+        function closeModal() {
+            const modal = document.getElementById('modal');
+            modal.classList.remove('show');
+        }
+
+        // Cerrar modal al hacer clic fuera
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Manejo del envío del formulario
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validar todos los campos
+            const nombre = document.getElementById('nombre').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const mensaje = document.getElementById('mensaje').value.trim();
+            
+            let hasErrors = false;
+            
+            // Validar nombre
+            if (nombre.length === 0) {
+                showError('nombre', 'El nombre es obligatorio');
+                hasErrors = true;
+            } else if (nombre.length < 2) {
+                showError('nombre', 'El nombre debe tener al menos 2 caracteres');
+                hasErrors = true;
+            }
+            
+            // Validar email
+            if (email.length === 0) {
+                showError('email', 'El email es obligatorio');
+                hasErrors = true;
+            } else if (!validateEmail(email)) {
+                showError('email', 'Por favor, introduce un email válido');
+                hasErrors = true;
+            }
+            
+            // Validar mensaje
+            if (mensaje.length === 0) {
+                showError('mensaje', 'El mensaje es obligatorio');
+                hasErrors = true;
+            } else if (mensaje.length < 10) {
+                showError('mensaje', 'El mensaje debe tener al menos 10 caracteres');
+                hasErrors = true;
+            }
+            
+            // Si no hay errores, procesar el formulario
+            if (!hasErrors) {
+                const submitBtn = document.querySelector('.submit-btn');
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Enviando...';
+                
+                // Simular envío (en una aplicación real, aquí iría la lógica de envío)
+                setTimeout(() => {
+                    // Limpiar formulario
+                    document.getElementById('contactForm').reset();
+                    
+                    // Restablecer botón
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Suscríbete y Recibe Info';
+                    
+                    // Mostrar modal de confirmación con confeti
+                    showModal();
+                    
+                    // Limpiar datos del formulario
+                    formData = {};
+                }, 1500);
+            }
+        });
+
+        // Animaciones al hacer scroll
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.fade-in');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+
+        // Event listeners para scroll
+        window.addEventListener('scroll', animateOnScroll);
+        
+        // Navegación suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Efecto parallax para el header
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('header');
+            const speed = scrolled * 0.5;
+            
+            if (parallax) {
+                parallax.style.transform = `translateY(${speed}px)`;
+            }
+            
+            // Cambiar opacidad de la navegación
+            const nav = document.querySelector('nav');
+            if (scrolled > 100) {
+                nav.style.background = 'rgba(0,0,0,0.9)';
+            } else {
+                nav.style.background = 'rgba(0,0,0,0.2)';
+            }
+        });
+
+        // Inicializar animaciones al cargar la página
+        document.addEventListener('DOMContentLoaded', function() {
+            animateOnScroll();
+            
+            // Animación inicial del logo
+            const logo = document.querySelector('.logo');
+            logo.style.animation = 'glow 2s ease-in-out infinite alternate';
+        });
+
+        // Efecto de escritura para el título principal (opcional)
+        function typeWriter(element, text, speed = 100) {
+            let i = 0;
+            element.innerHTML = '';
+            
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+
+        // Easter egg: Doble clic en el logo para efectos especiales
+        document.querySelector('.logo').addEventListener('dblclick', function() {
+            createConfetti();
+            this.style.animation = 'glow 0.5s ease-in-out 3';
+        });
+
+        // Validación adicional para campos numéricos (si se requiere)
+        function validateNumeric(value) {
+            return /^\d+$/.test(value);
+        }
+
+        // Función para limpiar todos los errores
+        function clearAllErrors() {
+            const errorElements = document.querySelectorAll('.error-message');
+            const formElements = document.querySelectorAll('.form-control');
+            
+            errorElements.forEach(element => {
+                element.style.display = 'none';
+            });
+            
+            formElements.forEach(element => {
+                element.style.borderColor = 'rgba(255,255,255,0.2)';
+            });
+        }
+
+        // Función de utilidad para formatear texto
+        function capitalizeFirstLetter(string) {
+            return string.charAt(0).toUpperCase() + string.slice(1);
+        }
+
+        // Prevenir spam del botón de envío
+        let isSubmitting = false;
+
+        // Mejorar la función de envío con prevención de spam
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (isSubmitting) {
+                return; // Prevenir múltiples envíos
+            }
+            
+            isSubmitting = true;
+            
+            // El resto del código de validación permanece igual...
+            const nombre = document.getElementById('nombre').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const mensaje = document.getElementById('mensaje').value.trim();
+            
+            let hasErrors = false;
+            
+            // Limpiar errores previos
+            clearAllErrors();
+            
+            // Validaciones...
+            if (nombre.length === 0) {
+                showError('nombre', 'El nombre es obligatorio');
+                hasErrors = true;
+            } else if (nombre.length < 2) {
+                showError('nombre', 'El nombre debe tener al menos 2 caracteres');
+                hasErrors = true;
+            }
+            
+            if (email.length === 0) {
+                showError('email', 'El email es obligatorio');
+                hasErrors = true;
+            } else if (!validateEmail(email)) {
+                showError('email', 'Por favor, introduce un email válido');
+                hasErrors = true;
+            }
+            
+            if (mensaje.length === 0) {
+                showError('mensaje', 'El mensaje es obligatorio');
+                hasErrors = true;
+            } else if (mensaje.length < 10) {
+                showError('mensaje', 'El mensaje debe tener al menos 10 caracteres');
+                hasErrors = true;
+            }
+            
+            if (hasErrors) {
+                isSubmitting = false;
+                return;
+            }
+            
+            // Procesar envío exitoso
+            const submitBtn = document.querySelector('.submit-btn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span>Enviando...</span>';
+            
+            setTimeout(() => {
+                document.getElementById('contactForm').reset();
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'Suscríbete y Recibe Info';
+                showModal();
+                isSubmitting = false;
+                formData = {};
+            }, 1500);
+        });
+    </script>
+</body>
+</html>

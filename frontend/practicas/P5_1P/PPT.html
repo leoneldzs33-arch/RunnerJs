@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Piedra, Papel o Tijera - Retro</title>
+  <style>
+    body {
+      background: black;
+      color: #00ff00;
+      font-family: "Courier New", monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .game {
+      border: 2px solid #00ff00;
+      padding: 20px;
+      text-align: center;
+      width: 320px;
+      box-shadow: 0 0 15px #00ff00;
+    }
+    h1 {
+      font-size: 22px;
+      text-shadow: 0 0 8px #00ff00;
+    }
+    button {
+      background: black;
+      color: #00ff00;
+      border: 2px solid #00ff00;
+      padding: 10px 20px;
+      margin: 5px;
+      font-family: "Courier New", monospace;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    button:hover {
+      background: #00ff00;
+      color: black;
+    }
+    .result {
+      margin-top: 15px;
+      font-size: 16px;
+      min-height: 40px;
+    }
+  </style>
+</head>
+<body>
+  <div class="game">
+    <h1>✦ Piedra · Papel · Tijera ✦</h1>
+    <p>Elige tu jugada:</p>
+    <button onclick="play('Piedra')">Piedra</button>
+    <button onclick="play('Papel')">Papel</button>
+    <button onclick="play('Tijera')">Tijera</button>
+    <div class="result" id="result"></div>
+  </div>
+ 
+  <script>
+    function play(userChoice) {
+      const choices = ["Piedra", "Papel", "Tijera"];
+      const computerChoice = choices[Math.floor(Math.random() * 3)];
+      let result = "";
+ 
+      if (userChoice === computerChoice) {
+        result = "Empate  (" + userChoice + " vs " + computerChoice + ")";
+      } else if (
+        (userChoice === "Piedra" && computerChoice === "Tijera") ||
+        (userChoice === "Papel" && computerChoice === "Piedra") ||
+        (userChoice === "Tijera" && computerChoice === "Papel")
+      ) {
+        result = "¡Ganaste!  (" + userChoice + " vence a " + computerChoice + ")";
+      } else {
+        result = "Perdiste (" + computerChoice + " vence a " + userChoice + ")";
+      }
+ 
+      document.getElementById("result").innerText = result;
+    }
+  </script>
+</body>
+</html>
+ 

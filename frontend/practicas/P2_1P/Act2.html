@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HTML primer contacto</title>
+</head>
+<body>
+  <main>
+    <h1>Contacto</h1>
+
+    <!-- Formulario de 3 campos -->
+    <section>
+      <h2>Envíame un mensaje</h2>
+      <form action="#" method="post">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" name="nombre" type="text" placeholder="Tu nombre" required />
+
+        <label for="correo">Correo electrónico</label>
+        <input id="correo" name="correo" type="email" placeholder="tucorreo@ejemplo.com" required />
+
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" name="mensaje" rows="4" placeholder="Escribe tu mensaje" required></textarea>
+
+        <button type="submit">Enviar</button>
+      </form>
+    </section>
+
+    <!-- Sección Acerca de mí ya llenada -->
+    <section>
+      <h2>Acerca de mí</h2>
+      <p>
+        ¡Hola! Soy Leonel, desarrollador web enfocado en crear interfaces simples, accesibles y eficientes.
+        Disfruto convertir ideas en productos funcionales usando HTML, CSS y JavaScript. Cuando no estoy
+        programando, me gusta aprender sobre diseño, leer y tomar café.
+      </p>
+      <ul>
+        <li><strong>Especialidad:</strong> Frontend básico y prototipado rápido</li>
+        <li><strong>Herramientas:</strong> HTML, CSS, JavaScript</li>
+        <li><strong>Ubicación:</strong> México</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

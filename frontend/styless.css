@@ -1,0 +1,135 @@
+:root{
+  --bg:#0a0b0e;
+  --surface:#12131a;
+  --card:#171922;
+  --line:#232634;
+  --ink:#e9e9ee;
+  --muted:#a6a8b3;
+  --accent:#c49a3a;   /* dorado medieval */
+  --accent-2:#7b5d2a;
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, Segoe UI, Roboto, Ubuntu, Arial, sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(80% 60% at 50% -10%, #151826 0%, transparent 60%),
+    linear-gradient(180deg, #090a0f 0%, #0a0b0e 100%);
+}
+a{color:inherit}
+
+/* Topbar */
+.topbar{
+  position:sticky; top:0; z-index:10;
+  background:rgba(13,15,23,.65);
+  backdrop-filter:saturate(120%) blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  max-width:1100px; margin:auto;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:12px 16px;
+}
+.brand{display:flex; gap:12px; align-items:center}
+.logo{
+  width:28px; height:28px; border-radius:8px;
+  background: radial-gradient(45% 45% at 60% 30%, var(--accent), #6b4b18);
+  box-shadow:0 0 18px #b48b3b44, inset 0 0 8px rgba(0,0,0,.5);
+}
+.nav a{
+  text-decoration:none; padding:8px 12px; border-radius:10px; color:var(--ink);
+  border:1px solid transparent;
+}
+.nav a:hover, .nav a:focus-visible{
+  background:rgba(255,255,255,.05);
+  border-color:var(--line); outline:none;
+}
+.nav .active{background:rgba(255,255,255,.08); border-color:var(--line)}
+
+/* Layout */
+.container{max-width:1100px; margin:24px auto; padding:0 16px}
+.hero{display:grid; gap:12px; margin:18px 0 8px;}
+h1{font-size:1.8rem; margin:0}
+.sub{color:var(--muted); margin:0}
+
+/* Cards (base) */
+.grid{
+  display:grid; gap:16px;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  margin-top:18px;
+}
+.card{
+  background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01));
+  border:1px solid var(--line); border-radius:16px; padding:16px;
+  box-shadow: var(--shadow);
+  display:flex; flex-direction:column; gap:8px;
+  transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease;
+}
+.card:hover{ transform: translateY(-2px); border-color:#2d3142; }
+.card h3{margin:0 0 4px 0; font-size:1.05rem}
+.card p{margin:0; color:var(--muted)}
+.badge{
+  align-self:flex-start;
+  font-size:.78rem; color:#0b0b0f; background:var(--accent);
+  border-radius:999px; padding:2px 10px; font-weight:700;
+  box-shadow: inset 0 -1px 0 rgba(0,0,0,.25);
+}
+.cta{margin-top:auto; display:inline-flex; gap:8px; align-items:center; font-weight:600}
+
+/* Footer */
+.footer{
+  border-top:1px solid var(--line);
+  background:rgba(13,15,23,.65);
+  backdrop-filter:saturate(120%) blur(8px);
+  margin-top:24px;
+}
+.footer .container{padding:12px 16px; display:flex; justify-content:space-between; color:var(--muted); font-size:.95rem}
+
+/* Buttons */
+.btn{
+  background: var(--accent); color:#111; border:0; border-radius:12px;
+  padding:10px 14px; font-weight:700; cursor:pointer;
+  box-shadow: 0 4px 0 var(--accent-2);
+  transition: transform .06s ease;
+}
+.btn:active{ transform: translateY(2px); box-shadow: 0 2px 0 var(--accent-2); }
+.btn.sec{ background:transparent; color:var(--ink); border:1px solid var(--line); box-shadow:none }
+
+/* ===== Menú de prácticas medieval ===== */
+.grid.practicas .card {
+  position: relative;
+  background: linear-gradient(180deg, #1a1410, #0f0d0a);
+  border: 2px solid #4b3824;
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 6px 16px rgba(0,0,0,.6), inset 0 0 18px rgba(180,138,59,.15);
+  color: #e7e3d4;
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  font-family: 'Cinzel', serif; /* se carga en las páginas vía <link> */
+}
+.grid.practicas .card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(0,0,0,.75), inset 0 0 22px rgba(180,138,59,.25);
+  border-color: #c49a3a;
+}
+.grid.practicas .card h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  color: #f1d48f;
+  text-shadow: 0 1px 2px #000;
+}
+.grid.practicas .card p {
+  color: #c0b7a6;
+  margin: 6px 0 0 0;
+  font-size: .92rem;
+}
+.grid.practicas .card::before {
+  content: attr(data-icon, "📜");
+  position: absolute;
+  top: 12px; right: 14px;
+  font-size: 1.4rem; opacity: .8;
+}
+.grid.practicas .card .cta { color:#c49a3a; }
